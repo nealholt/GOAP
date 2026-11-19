@@ -2,4 +2,6 @@
 Goal Oriented Action Plan
 
 # CREDITS
-Assets from https://kenney.nl/assets/tiny-dungeon
+Art from https://kenney.nl/assets/tiny-dungeon
+
+Font from https://www.1001fonts.com/pixelbasel-font.html

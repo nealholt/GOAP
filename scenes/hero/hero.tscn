@@ -1,0 +1,19 @@
+[gd_scene format=3 uid="uid://frm1kyp70m4t"]
+
+[ext_resource type="Texture2D" uid="uid://bvv0qp1copa6b" path="res://art/Tiles/tile_0112.png" id="1_4rdp7"]
+[ext_resource type="Script" uid="uid://vjqswgjleb2s" path="res://scenes/hero/hero.gd" id="1_jx46w"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_erp8q"]
+size = Vector2(14, 15)
+
+[node name="Hero" type="CharacterBody2D" unique_id=1794037204]
+script = ExtResource("1_jx46w")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=781939868]
+position = Vector2(0, 0.5)
+shape = SubResource("RectangleShape2D_erp8q")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=763710950]
+texture = ExtResource("1_4rdp7")
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=261195368]

@@ -1,19 +1,15 @@
 [gd_scene format=3 uid="uid://domecia5pcf1a"]
 
-[ext_resource type="Texture2D" uid="uid://bvv0qp1copa6b" path="res://art/Tiles/tile_0112.png" id="1_0lyum"]
-
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_erp8q"]
-size = Vector2(14, 15)
+[ext_resource type="PackedScene" uid="uid://frm1kyp70m4t" path="res://scenes/hero/hero.tscn" id="1_fe1mp"]
+[ext_resource type="Texture2D" uid="uid://imvn0g0lli0m" path="res://art/Tiles/tile_0104.png" id="2_fe1mp"]
+[ext_resource type="PackedScene" uid="uid://br84aw1d8ykor" path="res://ui/state_ui.tscn" id="2_ogsoi"]
 
 [node name="MainTest00" type="Node2D" unique_id=488146181]
 
-[node name="Hero" type="CharacterBody2D" parent="." unique_id=1550842621]
+[node name="Hero" parent="." unique_id=1794037204 instance=ExtResource("1_fe1mp")]
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Hero" unique_id=1135570260]
-position = Vector2(0, 0.5)
-shape = SubResource("RectangleShape2D_erp8q")
+[node name="StateUI" parent="." unique_id=1388687669 instance=ExtResource("2_ogsoi")]
 
-[node name="Sprite2D" type="Sprite2D" parent="Hero" unique_id=700482772]
-texture = ExtResource("1_0lyum")
-
-[node name="Camera2D" type="Camera2D" parent="Hero" unique_id=917078584]
+[node name="Tile0104" type="Sprite2D" parent="." unique_id=916411618]
+position = Vector2(60, 9)
+texture = ExtResource("2_fe1mp")

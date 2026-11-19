@@ -1,0 +1,15 @@
+[gd_scene format=3 uid="uid://br84aw1d8ykor"]
+
+[ext_resource type="Script" uid="uid://bcvalgiquk5ul" path="res://ui/state_ui.gd" id="1_1gxfe"]
+
+[node name="StateUI" type="CanvasLayer" unique_id=1388687669 groups=["state_ui"]]
+script = ExtResource("1_1gxfe")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=1243900724]
+anchors_preset = 4
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_top = -20.0
+offset_right = 47.0
+offset_bottom = 20.0
+grow_vertical = 2

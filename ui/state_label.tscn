@@ -1,0 +1,16 @@
+[gd_scene format=3 uid="uid://kcvba4ll7uwf"]
+
+[ext_resource type="Script" uid="uid://cs1vg3dcyaquu" path="res://ui/state_label.gd" id="1_64aya"]
+[ext_resource type="FontFile" uid="uid://c14j6r33frlsi" path="res://art/font/Pixelbasel.ttf" id="1_a0wjj"]
+
+[node name="HBoxContainer" type="HBoxContainer" unique_id=438927983]
+script = ExtResource("1_64aya")
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=702606680]
+custom_minimum_size = Vector2(10, 10)
+layout_mode = 2
+
+[node name="Label" type="Label" parent="." unique_id=1835654988]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("1_a0wjj")
+text = "Test"
