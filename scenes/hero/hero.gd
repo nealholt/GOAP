@@ -27,6 +27,6 @@ func _physics_process(delta: float) -> void:
 	move_and_slide()
 	
 	
+	# I'm doing this differently for now:
 	# Update ui
-	#var state_ui:StateUI = get_tree().get_node_in_group('state_ui')
-	get_tree().call_group('state_ui', 'update_state', self)
+	#get_tree().call_group('state_ui', 'update_state', self)

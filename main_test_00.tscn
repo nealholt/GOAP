@@ -8,7 +8,8 @@
 
 [node name="Hero" parent="." unique_id=1794037204 instance=ExtResource("1_fe1mp")]
 
-[node name="StateUI" parent="." unique_id=1388687669 instance=ExtResource("2_ogsoi")]
+[node name="StateUI" parent="." unique_id=1388687669 node_paths=PackedStringArray("hero") instance=ExtResource("2_ogsoi")]
+hero = NodePath("../Hero")
 
 [node name="Tile0104" type="Sprite2D" parent="." unique_id=916411618]
 position = Vector2(60, 9)

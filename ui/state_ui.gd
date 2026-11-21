@@ -1,22 +1,27 @@
 class_name StateUI extends CanvasLayer
 
+# Plug in the hero here to see its state
+@export var hero:Hero
+
 @onready var container: VBoxContainer = $VBoxContainer
 
-enum STATE_KEYS {IS_MOVING}
-
-var dict : Dictionary[String, StateLabel]
+var dict : Dictionary[String, StateLabel] = {
+	'IS_MOVING':null
+}
 
 func _ready() -> void:
 	var packed :PackedScene = load("res://ui/state_label.tscn")
 	var state_label:StateLabel
-	for val:String in STATE_KEYS.keys():
-		print(val)
+	for key:String in dict.keys():
 		state_label = packed.instantiate()
 		container.add_child(state_label)
-		state_label.set_text(val)
+		state_label.set_text(key)
 		state_label.set_status(false)
 		# Put label in dictionary
-		dict[val] = state_label
+		dict[key] = state_label
 
-func update_state(h:Hero) -> void:
-	dict['IS_MOVING'].set_status(h.is_moving)
+func _process(_delta: float) -> void:
+	if !is_instance_valid(hero):
+		set_process(false)
+		return
+	dict['IS_MOVING'].set_status(hero.is_moving)
