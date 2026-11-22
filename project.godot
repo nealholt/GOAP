@@ -35,6 +35,9 @@ window/stretch/mode="viewport"
 [global_group]
 
 pickup_group=""
+monster=""
+door=""
+hero=""
 
 [physics]
 

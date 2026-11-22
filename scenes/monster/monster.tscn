@@ -1,0 +1,15 @@
+[gd_scene format=3 uid="uid://er5en6le2vsn"]
+
+[ext_resource type="Texture2D" uid="uid://cx8upic633cfr" path="res://art/Tiles/tile_0109.png" id="1_rk3jy"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_erp8q"]
+size = Vector2(10, 14)
+
+[node name="Monster" type="CharacterBody2D" unique_id=1683809823 groups=["monster"]]
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1959452893]
+texture = ExtResource("1_rk3jy")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=494567867]
+position = Vector2(0, 0.5)
+shape = SubResource("RectangleShape2D_erp8q")

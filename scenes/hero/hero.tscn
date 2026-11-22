@@ -2,9 +2,10 @@
 
 [ext_resource type="Texture2D" uid="uid://bvv0qp1copa6b" path="res://art/Tiles/tile_0112.png" id="1_4rdp7"]
 [ext_resource type="Script" uid="uid://vjqswgjleb2s" path="res://scenes/hero/hero.gd" id="1_jx46w"]
+[ext_resource type="FontFile" uid="uid://c14j6r33frlsi" path="res://art/font/Pixelbasel.ttf" id="3_3pgml"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_3pgml"]
-size = Vector2(10, 14)
+size = Vector2(6, 8)
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_erp8q"]
 radius = 65.0
@@ -12,14 +13,17 @@ radius = 65.0
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_5feyy"]
 size = Vector2(16, 9)
 
-[node name="Hero" type="CharacterBody2D" unique_id=1794037204]
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_jx46w"]
+size = Vector2(10, 14)
+
+[node name="Hero" type="CharacterBody2D" unique_id=1794037204 groups=["hero"]]
 script = ExtResource("1_jx46w")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=763710950]
 texture = ExtResource("1_4rdp7")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=781939868]
-position = Vector2(0, 1)
+position = Vector2(0, 4)
 shape = SubResource("RectangleShape2D_3pgml")
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=261195368]
@@ -44,3 +48,27 @@ position = Vector2(-5.2, 4.2)
 
 [node name="RightHand" type="Marker2D" parent="." unique_id=1630171540]
 position = Vector2(5.2, 4.2)
+
+[node name="Hitbox" type="Area2D" parent="." unique_id=1862861910 groups=["hero"]]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Hitbox" unique_id=163258903]
+position = Vector2(0, 1)
+shape = SubResource("RectangleShape2D_jx46w")
+
+[node name="Label" type="Label" parent="." unique_id=1641836474]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -20.0
+offset_top = -11.5
+offset_right = 20.0
+offset_bottom = 11.5
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 4
+theme_override_fonts/font = ExtResource("3_3pgml")
+horizontal_alignment = 1
+
+[connection signal="body_entered" from="Hitbox" to="." method="_on_hitbox_body_entered"]

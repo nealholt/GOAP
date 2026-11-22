@@ -1,0 +1,25 @@
+[gd_scene format=3 uid="uid://cd0ldcukfokao"]
+
+[ext_resource type="Script" uid="uid://b10mwn5ehhejj" path="res://scenes/door/double_door.gd" id="1_1xvlo"]
+[ext_resource type="Texture2D" uid="uid://cwq1pqbcbhntf" path="res://art/Tiles/tile_0046.png" id="1_jfycm"]
+[ext_resource type="Texture2D" uid="uid://cx8hr60ctyr24" path="res://art/Tiles/tile_0047.png" id="2_1xvlo"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_erp8q"]
+size = Vector2(24, 17.51)
+
+[node name="DoubleDoor" type="Area2D" unique_id=221667090 groups=["door"]]
+script = ExtResource("1_1xvlo")
+
+[node name="LeftDoor" type="Sprite2D" parent="." unique_id=1463732753]
+position = Vector2(-8, 0)
+texture = ExtResource("1_jfycm")
+
+[node name="RightDoor" type="Sprite2D" parent="." unique_id=1728000797]
+position = Vector2(8, 0)
+texture = ExtResource("2_1xvlo")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1516511520]
+position = Vector2(0, 4.245)
+shape = SubResource("RectangleShape2D_erp8q")
+
+[connection signal="area_entered" from="." to="." method="_on_area_entered"]

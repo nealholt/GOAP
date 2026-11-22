@@ -6,7 +6,12 @@ class_name Hero extends CharacterBody2D
 @onready var left_hand: Marker2D = $LeftHand
 @onready var right_hand: Marker2D = $RightHand
 
+@onready var sprite: Sprite2D = $Sprite2D
+@onready var label: Label = $Label
+
 const SPEED:float = 3000.0
+
+var is_dead:bool = false
 
 # STATE START
 var is_moving:bool = false
@@ -15,6 +20,10 @@ var state_str:String = ''
 
 
 func _physics_process(delta: float) -> void:
+	if is_dead:
+		if Input.is_action_just_pressed("ui_cancel"):
+			get_tree().quit()
+		return
 	
 	# Move with arrow keys
 	is_moving = false
@@ -58,7 +67,12 @@ func update_state() -> void:
 	
 	# Update state of sensed objects
 	for sense:Area2D in sensor.get_overlapping_areas():
-		append_state('see_'+(sense as Pickup).im_a)
+		if sense is Pickup:
+			append_state('sees_'+(sense as Pickup).im_a)
+		else:
+			# Could be sensing the door, for example
+			pass
+			#print('What the hell is going on? ',sense)
 	
 	# Update state of held objects
 	var p:Pickup
@@ -100,3 +114,11 @@ func grab() -> void:
 		else:
 			# Can't grab with hands full
 			return
+
+
+func _on_hitbox_body_entered(body: Node2D) -> void:
+	if body.is_in_group('monster'):
+		is_dead = true
+		label.text = 'dead'
+		label.visible = true
+		sprite.rotation_degrees = -90
