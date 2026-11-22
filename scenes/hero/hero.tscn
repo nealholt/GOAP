@@ -3,17 +3,44 @@
 [ext_resource type="Texture2D" uid="uid://bvv0qp1copa6b" path="res://art/Tiles/tile_0112.png" id="1_4rdp7"]
 [ext_resource type="Script" uid="uid://vjqswgjleb2s" path="res://scenes/hero/hero.gd" id="1_jx46w"]
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_erp8q"]
-size = Vector2(14, 15)
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_3pgml"]
+size = Vector2(10, 14)
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_erp8q"]
+radius = 65.0
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_5feyy"]
+size = Vector2(16, 9)
 
 [node name="Hero" type="CharacterBody2D" unique_id=1794037204]
 script = ExtResource("1_jx46w")
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=781939868]
-position = Vector2(0, 0.5)
-shape = SubResource("RectangleShape2D_erp8q")
-
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=763710950]
 texture = ExtResource("1_4rdp7")
 
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=781939868]
+position = Vector2(0, 1)
+shape = SubResource("RectangleShape2D_3pgml")
+
 [node name="Camera2D" type="Camera2D" parent="." unique_id=261195368]
+
+[node name="Sensor" type="Area2D" parent="." unique_id=1048029581]
+collision_layer = 0
+monitorable = false
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Sensor" unique_id=164396423]
+shape = SubResource("CircleShape2D_erp8q")
+
+[node name="GrabArea" type="Area2D" parent="." unique_id=996853355]
+collision_layer = 0
+monitorable = false
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="GrabArea" unique_id=138955549]
+position = Vector2(0, 2.5)
+shape = SubResource("RectangleShape2D_5feyy")
+
+[node name="LeftHand" type="Marker2D" parent="." unique_id=1821092440]
+position = Vector2(-5.2, 4.2)
+
+[node name="RightHand" type="Marker2D" parent="." unique_id=1630171540]
+position = Vector2(5.2, 4.2)

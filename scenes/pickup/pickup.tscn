@@ -1,0 +1,22 @@
+[gd_scene format=3 uid="uid://dm5f5hbcfsjml"]
+
+[ext_resource type="Script" uid="uid://duufkunjliu35" path="res://scenes/pickup/pickup.gd" id="1_oep1y"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_erp8q"]
+
+[node name="Area2D" type="Area2D" unique_id=736400142]
+collision_mask = 0
+monitoring = false
+script = ExtResource("1_oep1y")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1533453079]
+shape = SubResource("CircleShape2D_erp8q")
+
+[node name="TextureRect" type="TextureRect" parent="." unique_id=324525027]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+grow_horizontal = 2
+grow_vertical = 2
