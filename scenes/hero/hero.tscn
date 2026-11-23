@@ -16,7 +16,8 @@ size = Vector2(16, 9)
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_jx46w"]
 size = Vector2(10, 14)
 
-[node name="Hero" type="CharacterBody2D" unique_id=1794037204 groups=["hero"]]
+[node name="Hero" type="CharacterBody2D" unique_id=1794037204]
+collision_layer = 2
 script = ExtResource("1_jx46w")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=763710950]
@@ -30,6 +31,7 @@ shape = SubResource("RectangleShape2D_3pgml")
 
 [node name="Sensor" type="Area2D" parent="." unique_id=1048029581]
 collision_layer = 0
+collision_mask = 28
 monitorable = false
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Sensor" unique_id=164396423]
@@ -37,6 +39,7 @@ shape = SubResource("CircleShape2D_erp8q")
 
 [node name="GrabArea" type="Area2D" parent="." unique_id=996853355]
 collision_layer = 0
+collision_mask = 4
 monitorable = false
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="GrabArea" unique_id=138955549]
@@ -49,13 +52,16 @@ position = Vector2(-5.2, 4.2)
 [node name="RightHand" type="Marker2D" parent="." unique_id=1630171540]
 position = Vector2(5.2, 4.2)
 
-[node name="Hitbox" type="Area2D" parent="." unique_id=1862861910 groups=["hero"]]
+[node name="Hitbox" type="Area2D" parent="." unique_id=1862861910]
+collision_layer = 2
+collision_mask = 24
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Hitbox" unique_id=163258903]
 position = Vector2(0, 1)
 shape = SubResource("RectangleShape2D_jx46w")
 
 [node name="Label" type="Label" parent="." unique_id=1641836474]
+visible = false
 anchors_preset = 8
 anchor_left = 0.5
 anchor_top = 0.5
@@ -71,4 +77,5 @@ size_flags_horizontal = 4
 theme_override_fonts/font = ExtResource("3_3pgml")
 horizontal_alignment = 1
 
+[connection signal="area_entered" from="Hitbox" to="." method="_on_hitbox_area_entered"]
 [connection signal="body_entered" from="Hitbox" to="." method="_on_hitbox_body_entered"]

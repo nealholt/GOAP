@@ -115,10 +115,21 @@ func grab() -> void:
 			# Can't grab with hands full
 			return
 
-
+# Currently the monster is the only body that should be
+# able to interact with hitbox, so we assume a monster hit us.
 func _on_hitbox_body_entered(body: Node2D) -> void:
-	if body.is_in_group('monster'):
+	if state_str.contains('has_sword'):
+		# Monster dies
+		(body as Monster).die()
+	else:
+		# We die
 		is_dead = true
 		label.text = 'dead'
 		label.visible = true
 		sprite.rotation_degrees = -90
+
+# Currently the exit dungeon door is the only are that should be
+# able to interact with hitbox, so we assume we hit a door.
+func _on_hitbox_area_entered(_area: Area2D) -> void:
+	label.text = 'winner'
+	label.visible = true

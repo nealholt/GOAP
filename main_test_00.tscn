@@ -521,6 +521,7 @@ texture = ExtResource("1_38enp")
 
 [sub_resource type="TileSet" id="TileSet_erp8q"]
 physics_layer_0/collision_layer = 1
+physics_layer_0/collision_mask = 11
 terrain_set_0/mode = 0
 terrain_set_0/terrain_0/name = "Roof"
 terrain_set_0/terrain_0/color = Color(0.9647059, 0.1882353, 0.12156863, 1)
@@ -551,7 +552,9 @@ tile_set = SubResource("TileSet_erp8q")
 [node name="StateUI" parent="." unique_id=1388687669 node_paths=PackedStringArray("hero") instance=ExtResource("2_ogsoi")]
 hero = NodePath("../Hero")
 
-[node name="Monster" parent="." unique_id=1683809823 instance=ExtResource("6_wqe7m")]
+[node name="MonsterGroup" type="Node2D" parent="." unique_id=522563068]
+
+[node name="Monster" parent="MonsterGroup" unique_id=1683809823 instance=ExtResource("6_wqe7m")]
 position = Vector2(373, 154)
 
 [node name="Hero" parent="." unique_id=1794037204 instance=ExtResource("1_fe1mp")]

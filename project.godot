@@ -35,9 +35,15 @@ window/stretch/mode="viewport"
 [global_group]
 
 pickup_group=""
-monster=""
 door=""
-hero=""
+
+[layer_names]
+
+2d_physics/layer_1="world"
+2d_physics/layer_2="hero"
+2d_physics/layer_3="pickups"
+2d_physics/layer_4="monster"
+2d_physics/layer_5="exit"
 
 [physics]
 

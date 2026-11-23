@@ -1,11 +1,18 @@
 [gd_scene format=3 uid="uid://er5en6le2vsn"]
 
+[ext_resource type="Script" uid="uid://daivfhy8se8c4" path="res://scenes/monster/monster.gd" id="1_1uvy5"]
 [ext_resource type="Texture2D" uid="uid://cx8upic633cfr" path="res://art/Tiles/tile_0109.png" id="1_rk3jy"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_erp8q"]
 size = Vector2(10, 14)
 
-[node name="Monster" type="CharacterBody2D" unique_id=1683809823 groups=["monster"]]
+[sub_resource type="CircleShape2D" id="CircleShape2D_erp8q"]
+radius = 60.0
+
+[node name="Monster" type="CharacterBody2D" unique_id=1683809823]
+collision_layer = 8
+collision_mask = 2
+script = ExtResource("1_1uvy5")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=1959452893]
 texture = ExtResource("1_rk3jy")
@@ -13,3 +20,13 @@ texture = ExtResource("1_rk3jy")
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=494567867]
 position = Vector2(0, 0.5)
 shape = SubResource("RectangleShape2D_erp8q")
+
+[node name="Sensor" type="Area2D" parent="." unique_id=1157606234]
+collision_layer = 0
+collision_mask = 2
+monitorable = false
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Sensor" unique_id=1025288537]
+shape = SubResource("CircleShape2D_erp8q")
+
+[connection signal="body_entered" from="Sensor" to="." method="_on_sensor_body_entered"]
