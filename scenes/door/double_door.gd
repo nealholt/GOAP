@@ -1,4 +1,4 @@
-extends Area2D
+class_name DoubleDoor extends Area2D
 
 @onready var left_door: Sprite2D = $LeftDoor
 @onready var right_door: Sprite2D = $RightDoor

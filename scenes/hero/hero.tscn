@@ -3,6 +3,8 @@
 [ext_resource type="Texture2D" uid="uid://bvv0qp1copa6b" path="res://art/Tiles/tile_0112.png" id="1_4rdp7"]
 [ext_resource type="Script" uid="uid://vjqswgjleb2s" path="res://scenes/hero/hero.gd" id="1_jx46w"]
 [ext_resource type="FontFile" uid="uid://c14j6r33frlsi" path="res://art/font/Pixelbasel.ttf" id="3_3pgml"]
+[ext_resource type="Script" uid="uid://db07hjba0fown" path="res://goap/goap_action_planner.gd" id="4_g48mx"]
+[ext_resource type="Script" uid="uid://jry1fqj3jjou" path="res://goap/resources/goap_action.gd" id="5_g48mx"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_3pgml"]
 size = Vector2(6, 8)
@@ -15,6 +17,45 @@ size = Vector2(16, 9)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_jx46w"]
 size = Vector2(10, 14)
+
+[sub_resource type="Resource" id="Resource_tqfqc"]
+script = ExtResource("5_g48mx")
+name = "find_sword"
+effects = Array[String](["sees_sword"])
+metadata/_custom_type_script = "uid://jry1fqj3jjou"
+
+[sub_resource type="Resource" id="Resource_g48mx"]
+script = ExtResource("5_g48mx")
+name = "pickup_sword"
+preconditions = Array[String](["sees_sword"])
+effects = Array[String](["has_sword"])
+metadata/_custom_type_script = "uid://jry1fqj3jjou"
+
+[sub_resource type="Resource" id="Resource_888c7"]
+script = ExtResource("5_g48mx")
+name = "find_exit"
+effects = Array[String](["sees_exit"])
+metadata/_custom_type_script = "uid://jry1fqj3jjou"
+
+[sub_resource type="Resource" id="Resource_dke18"]
+script = ExtResource("5_g48mx")
+name = "goto_exit"
+preconditions = Array[String](["sees_exit"])
+effects = Array[String](["at_exit"])
+metadata/_custom_type_script = "uid://jry1fqj3jjou"
+
+[sub_resource type="Resource" id="Resource_g31do"]
+script = ExtResource("5_g48mx")
+name = "find_monster"
+effects = Array[String](["sees_monster"])
+metadata/_custom_type_script = "uid://jry1fqj3jjou"
+
+[sub_resource type="Resource" id="Resource_h65lx"]
+script = ExtResource("5_g48mx")
+name = "goto_monster"
+preconditions = Array[String](["has_sword", "sees_monster"])
+effects = Array[String](["dead_monster"])
+metadata/_custom_type_script = "uid://jry1fqj3jjou"
 
 [node name="Hero" type="CharacterBody2D" unique_id=1794037204]
 collision_layer = 2
@@ -76,6 +117,11 @@ grow_vertical = 2
 size_flags_horizontal = 4
 theme_override_fonts/font = ExtResource("3_3pgml")
 horizontal_alignment = 1
+
+[node name="Planner" type="Node" parent="." unique_id=2076976665]
+script = ExtResource("4_g48mx")
+actions = Array[ExtResource("5_g48mx")]([SubResource("Resource_tqfqc"), SubResource("Resource_g48mx"), SubResource("Resource_888c7"), SubResource("Resource_dke18"), SubResource("Resource_g31do"), SubResource("Resource_h65lx")])
+goal = "at_exit"
 
 [connection signal="area_entered" from="Hitbox" to="." method="_on_hitbox_area_entered"]
 [connection signal="body_entered" from="Hitbox" to="." method="_on_hitbox_body_entered"]
