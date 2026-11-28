@@ -558,6 +558,7 @@ hero = NodePath("../Hero")
 position = Vector2(373, 154)
 
 [node name="Hero" parent="." unique_id=1794037204 instance=ExtResource("1_fe1mp")]
+position = Vector2(250, 160)
 
 [node name="PickupGroup" type="Node2D" parent="." unique_id=1963915148 groups=["pickup_group"]]
 

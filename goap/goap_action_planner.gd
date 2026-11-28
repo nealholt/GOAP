@@ -1,7 +1,7 @@
 class_name GOAPActionPlanner extends Node
 
 @export var actions: Array[GOAPAction]
-@export var goal:String = ''
+@export var goal_stack: Array[String] = []
 
 var state:String = ''
 var action_plan :Array[GOAPAction] = []
@@ -19,20 +19,33 @@ func update(hero:Hero, delta:float) -> void:
 		generate_action_plan()
 	# Stop early if no actions available
 	if action_plan.is_empty():
-		# Switch back to this goal because the monster might
-		# have interrupted the goal.
-		goal = 'at_exit'
 		return
 	# Act
 	var result :GOAPAction.Result = action_plan[0].act(hero, delta)
 	# Create a new action plan if the current action
 	# returns success or failure.
 	if result != GOAPAction.Result.IN_PROGRESS:
+		# If we accomplished our goal, pop it off the stack
+		if result == GOAPAction.Result.SUCCESS:
+			var current_goal:String = get_current_goal()
+			if action_plan[0].effects.has(current_goal):
+				goal_stack.pop_back()
 		generate_action_plan()
 
 
+func get_current_goal() -> String:
+	return goal_stack[goal_stack.size()-1]
+
+
 func generate_action_plan() -> void:
-	action_plan = find_shortest_path(actions, state.split(' '), goal)
+	action_plan = find_shortest_path(
+		actions,
+		state.split(' '),
+		get_current_goal()
+	)
+	print('New action plan for goal "'+get_current_goal()+'":')
+	for a:GOAPAction in action_plan:
+		print('   ',a.name)
 
 
 # Breadth first search function through the actions from

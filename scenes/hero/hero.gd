@@ -61,6 +61,17 @@ func update_state() -> void:
 	if !velocity.is_zero_approx():
 		append_state('moving')
 	
+	# Update state of held objects
+	var p:Pickup
+	# If left hand is occupied
+	if 1 == left_hand.get_child_count():
+		p = left_hand.get_child(0)
+		append_state('has_'+p.im_a)
+	# If right hand is occupied
+	if 1 == right_hand.get_child_count():
+		p = right_hand.get_child(0)
+		append_state('has_'+p.im_a)
+	
 	# Update state of sensed objects
 	for sense:Area2D in sensor.get_overlapping_areas():
 		if sense is Pickup:
@@ -72,19 +83,14 @@ func update_state() -> void:
 	for sense:Node2D in sensor.get_overlapping_bodies():
 		if sense is Monster:
 			append_state('sees_monster')
-			# CHANGE THE GOAL
-			planner.goal = 'dead_monster'
-	
-	# Update state of held objects
-	var p:Pickup
-	# If left hand is occupied
-	if 1 == left_hand.get_child_count():
-		p = left_hand.get_child(0)
-		append_state('has_'+p.im_a)
-	# If right hand is occupied
-	if 1 == right_hand.get_child_count():
-		p = right_hand.get_child(0)
-		append_state('has_'+p.im_a)
+			# If no sword, avoid monster and then seek a way to
+			# dispatch it.
+			if !state_str.contains('has_sword'):
+				# Change the goal
+				if !planner.goal_stack.has('dead_monster'):
+					planner.goal_stack.push_back('dead_monster')
+				if !planner.goal_stack.has('avoid_monster'):
+					planner.goal_stack.push_back('avoid_monster')
 
 
 func append_state(s:String) -> void:
@@ -224,7 +230,7 @@ func pickup_item(item_name:String, delta:float) -> GOAPAction.Result:
 
 func goto_item(item_name:String, delta:float) -> GOAPAction.Result:
 	# Get item reference
-	var target:Area2D
+	var target:Node2D
 	for sense:Area2D in sensor.get_overlapping_areas():
 		if sense is Pickup and item_name == (sense as Pickup).im_a:
 			target = sense
@@ -235,7 +241,10 @@ func goto_item(item_name:String, delta:float) -> GOAPAction.Result:
 			target = sense
 	# Check if target is not in sensor range
 	if !target:
-		return GOAPAction.Result.FAILED
+		if item_name == 'monster':
+			return GOAPAction.Result.SUCCESS
+		else:
+			return GOAPAction.Result.FAILED
 	# Otherwise, aim velocity toward the item
 	goto(target.global_position)
 	velocity *= SPEED * delta
@@ -246,5 +255,26 @@ func goto(pos:Vector2) -> void:
 	velocity = global_position.direction_to(pos)
 
 
-#func flee(pos:Vector2) -> void:
-	#velocity = pos.direction_to(global_position)
+func flee_item(item_name:String, delta:float) -> GOAPAction.Result:
+	# Get item reference
+	var target:Node2D
+	for sense:Area2D in sensor.get_overlapping_areas():
+		if sense is Pickup and item_name == (sense as Pickup).im_a:
+			target = sense
+		elif sense is DoubleDoor and item_name == 'exit':
+			target = sense
+	for sense:Node2D in sensor.get_overlapping_bodies():
+		if sense is Monster and item_name == 'monster':
+			target = sense
+	# Check if target is not in sensor range
+	if !target:
+		return GOAPAction.Result.SUCCESS
+	# Otherwise, aim velocity toward the item
+	flee(target.global_position)
+	velocity *= SPEED * delta
+	# Set heading in this direction too
+	heading_deg = rad_to_deg(velocity.angle())
+	return GOAPAction.Result.IN_PROGRESS
+
+func flee(pos:Vector2) -> void:
+	velocity = pos.direction_to(global_position)

@@ -57,6 +57,12 @@ preconditions = Array[String](["has_sword", "sees_monster"])
 effects = Array[String](["dead_monster"])
 metadata/_custom_type_script = "uid://jry1fqj3jjou"
 
+[sub_resource type="Resource" id="Resource_1cpic"]
+script = ExtResource("5_g48mx")
+name = "flee_monster"
+effects = Array[String](["avoid_monster"])
+metadata/_custom_type_script = "uid://jry1fqj3jjou"
+
 [node name="Hero" type="CharacterBody2D" unique_id=1794037204]
 collision_layer = 2
 script = ExtResource("1_jx46w")
@@ -120,8 +126,8 @@ horizontal_alignment = 1
 
 [node name="Planner" type="Node" parent="." unique_id=2076976665]
 script = ExtResource("4_g48mx")
-actions = Array[ExtResource("5_g48mx")]([SubResource("Resource_tqfqc"), SubResource("Resource_g48mx"), SubResource("Resource_888c7"), SubResource("Resource_dke18"), SubResource("Resource_g31do"), SubResource("Resource_h65lx")])
-goal = "at_exit"
+actions = Array[ExtResource("5_g48mx")]([SubResource("Resource_tqfqc"), SubResource("Resource_g48mx"), SubResource("Resource_888c7"), SubResource("Resource_dke18"), SubResource("Resource_g31do"), SubResource("Resource_h65lx"), SubResource("Resource_1cpic")])
+goal_stack = Array[String](["at_exit"])
 
 [connection signal="area_entered" from="Hitbox" to="." method="_on_hitbox_area_entered"]
 [connection signal="body_entered" from="Hitbox" to="." method="_on_hitbox_body_entered"]
