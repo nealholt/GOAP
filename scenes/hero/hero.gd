@@ -220,7 +220,7 @@ func pickup_item(item_name:String, delta:float) -> GOAPAction.Result:
 	# Get item reference
 	var target:Pickup
 	for sense:Area2D in sensor.get_overlapping_areas():
-		if sense is Pickup and item_name == (sense as Pickup).im_a:
+		if sense is Pickup and item_name == (sense as Pickup).get_my_name():
 			target = (sense as Pickup)
 	# Check if target is not in sensor range
 	if !target:
@@ -239,7 +239,7 @@ func goto_item(item_name:String, delta:float) -> GOAPAction.Result:
 	# Get item reference
 	var target:Node2D
 	for sense:Area2D in sensor.get_overlapping_areas():
-		if sense is Pickup and item_name == (sense as Pickup).im_a:
+		if sense is Pickup and item_name == (sense as Pickup).get_my_name():
 			target = sense
 		elif sense is DoubleDoor and item_name == 'exit':
 			target = sense
@@ -266,7 +266,7 @@ func flee_item(item_name:String, delta:float) -> GOAPAction.Result:
 	# Get item reference
 	var target:Node2D
 	for sense:Area2D in sensor.get_overlapping_areas():
-		if sense is Pickup and item_name == (sense as Pickup).im_a:
+		if sense is Pickup and item_name == (sense as Pickup).get_my_name():
 			target = sense
 		elif sense is DoubleDoor and item_name == 'exit':
 			target = sense
@@ -285,3 +285,30 @@ func flee_item(item_name:String, delta:float) -> GOAPAction.Result:
 
 func flee(pos:Vector2) -> void:
 	velocity = pos.direction_to(global_position)
+
+
+func act(action:String, delta:float) -> GOAPAction.Result:
+	if action.begins_with('find_'):
+		#random_walk(delta)
+		#random_walk_v2(delta) # reflect off walls
+		deterministic_walk(delta) # only turn left
+		return GOAPAction.Result.IN_PROGRESS
+	
+	elif action.begins_with('pickup_'):
+		# Get the remainder of the string after the underscore
+		var item_name :String = action.split("_")[1]
+		return pickup_item(item_name, delta)
+	
+	elif action.begins_with('goto_'):
+		# Get the remainder of the string after the underscore
+		var item_name :String = action.split("_")[1]
+		return goto_item(item_name, delta)
+	
+	elif action.begins_with('flee_'):
+		# Get the remainder of the string after the underscore
+		var item_name :String = action.split("_")[1]
+		return flee_item(item_name, delta)
+	
+	else:
+		push_error('GOAPAction "'+action+'" has no associated action.')
+		return GOAPAction.Result.FAILED

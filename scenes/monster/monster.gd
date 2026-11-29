@@ -6,6 +6,7 @@ class_name Monster extends CharacterBody2D
 
 const SPEED:float = 20.0
 
+var im_a:String = 'monster' ## What I am, such as "sword" or "potion"
 var leash_distance_sqd:float
 var home:Vector2
 var hero:Hero
@@ -45,3 +46,6 @@ func die() -> void:
 func _on_sensor_body_entered(body: Node2D) -> void:
 	hero = body as Hero
 	set_physics_process(true)
+
+func get_my_name() -> String:
+	return im_a

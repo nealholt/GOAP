@@ -22,3 +22,6 @@ func be_dropped() -> void:
 	reparent(group)
 	position = Vector2.ZERO
 	global_position = pos
+
+func get_my_name() -> String:
+	return im_a

@@ -11,25 +11,40 @@ func _ready() -> void:
 	generate_action_plan()
 
 
-func update(hero:Hero, delta:float) -> void:
+# "me" is the thing to update
+func update(me:Node, delta:float) -> void:
+	# Check that 'me' implements necessary methods
+	if !me.has_method('get_state'):
+		push_error('GOAPActionPlanner.update: Thing to be updated doesn\'t implement get_state()')
+		return
+	if !me.has_method('act'):
+		push_error('GOAPActionPlanner.update: Thing to be updated doesn\'t implement act()')
+		return
+	
 	# Create a new action plan when the state changes,
-	var cur_state :String = hero.get_state()
+	@warning_ignore('unsafe_method_access') # one-time warning suppression
+	var cur_state :String = me.get_state()
 	if state != cur_state:
 		state = cur_state
 		generate_action_plan()
+	
 	# Stop early if no actions available
 	if action_plan.is_empty():
 		return
+	
 	# Act
-	var result :GOAPAction.Result = action_plan[0].act(hero, delta)
+	@warning_ignore('unsafe_method_access') # one-time warning suppression
+	var result :GOAPAction.Result = me.act(action_plan[0].name, delta)
+	
+	# If we accomplished our goal, pop it off the stack
+	if result == GOAPAction.Result.SUCCESS:
+		var current_goal:String = get_current_goal()
+		if action_plan[0].effects.has(current_goal):
+			goal_stack.pop_back()
+	
 	# Create a new action plan if the current action
 	# returns success or failure.
 	if result != GOAPAction.Result.IN_PROGRESS:
-		# If we accomplished our goal, pop it off the stack
-		if result == GOAPAction.Result.SUCCESS:
-			var current_goal:String = get_current_goal()
-			if action_plan[0].effects.has(current_goal):
-				goal_stack.pop_back()
 		generate_action_plan()
 
 
