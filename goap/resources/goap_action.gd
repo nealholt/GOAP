@@ -10,7 +10,8 @@ func act(hero:Hero, delta:float) -> Result:
 	
 	if name.begins_with('find_'):
 		#hero.random_walk(delta)
-		hero.random_walk_v2(delta) # reflect off walls
+		#hero.random_walk_v2(delta) # reflect off walls
+		hero.deterministic_walk(delta) # only turn left
 		return Result.IN_PROGRESS
 	
 	elif name.begins_with('pickup_'):

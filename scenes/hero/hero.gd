@@ -43,10 +43,7 @@ func _physics_process(delta: float) -> void:
 	
 	if use_goap:
 		planner.update(self, delta)
-		if planner.action_plan.is_empty():
-			label.text = ''
-		else:
-			label.text = planner.action_plan[0].name
+		label.text = planner.get_current_action()
 	else:
 		player_control(delta)
 	move_and_slide()
@@ -204,6 +201,16 @@ func random_walk_v2(delta:float) -> void:
 	# If stuck in same position, flip heading 180
 	if previous_position.is_equal_approx(global_position):
 		heading_deg += 180.0
+	# Recalculate velocity every frame based on delta
+	velocity = Vector2.RIGHT.rotated(deg_to_rad(heading_deg)) * SPEED * delta
+	# Track position to reduce likelihood of getting stuck on walls
+	previous_position = global_position
+
+# Only turn left and only do so when you hit a wall
+func deterministic_walk(delta:float) -> void:
+	# If stuck in same position, turn left 30 degrees.
+	if (previous_position - global_position).length_squared() < 0.1:
+		heading_deg += 30.0
 	# Recalculate velocity every frame based on delta
 	velocity = Vector2.RIGHT.rotated(deg_to_rad(heading_deg)) * SPEED * delta
 	# Track position to reduce likelihood of getting stuck on walls
